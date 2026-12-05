@@ -1,0 +1,29 @@
+<?xml version="1.0"?>
+<sdf version="1.6">
+  <world name="rosnetsim_demo">
+    <include><uri>model://ground_plane</uri></include>
+    <include><uri>model://sun</uri></include>
+    <physics type="ode">
+      <max_step_size>0.001</max_step_size>
+      <real_time_update_rate>0</real_time_update_rate>
+    </physics>
+    <!-- agent1: box resting on the ground -->
+    <model name="agent1">
+      <pose>0 0 0.25 0 0 0</pose>
+      <link name="body">
+        <inertial><mass>1.0</mass></inertial>
+        <collision name="c"><geometry><box><size>0.5 0.5 0.5</size></box></geometry></collision>
+        <visual name="v"><geometry><box><size>0.5 0.5 0.5</size></box></geometry></visual>
+      </link>
+    </model>
+    <!-- agent2: sphere dropped from 3 m, so its pose changes with Gazebo time -->
+    <model name="agent2">
+      <pose>5 0 3.0 0 0 0</pose>
+      <link name="body">
+        <inertial><mass>1.0</mass></inertial>
+        <collision name="c"><geometry><sphere><radius>0.25</radius></sphere></geometry></collision>
+        <visual name="v"><geometry><sphere><radius>0.25</radius></sphere></geometry></visual>
+      </link>
+    </model>
+  </world>
+</sdf>
