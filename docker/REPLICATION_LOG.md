@@ -114,7 +114,8 @@ packets captured+delayed by net_sim_dummy: 20
 ## How to reproduce
 
 ```
-cd /data/ecervera/OSRR/RAL/2021/repos/alelab-upenn__ros-net-sim
+git clone -b osrr-replication https://github.com/OpenSourceRoboticsRepos/alelab-upenn__ros-net-sim.git
+cd alelab-upenn__ros-net-sim
 docker build --progress=plain -t osrr/alelab-upenn__ros-net-sim:demo .
 docker run --rm --name osrr_rosnetsim --cap-add NET_ADMIN --device /dev/net/tun \
     -e ROS_DOMAIN_ID=125 -e ROS_MASTER_PORT=11425 osrr/alelab-upenn__ros-net-sim:demo
