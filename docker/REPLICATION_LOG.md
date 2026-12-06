@@ -4,23 +4,23 @@ year: 2021
 repo: alelab-upenn__ros-net-sim
 url: https://github.com/alelab-upenn/ros-net-sim
 commit: e957c18
-paper: ROS-NetSim: A Framework for the Integration of Robotic and Network Simulators
+paper: "ROS-NetSim: A Framework for the Integration of Robotic and Network Simulators"
 languages: Python, C++
 ros: ROS 1 Melodic
 upstream_docker: none
 replication_files: CLAUDE.md, Dockerfile, .dockerignore, docker/run_demo.sh, docker/coordinator_monitor.py, docker/demo.world
 base_image: ros:melodic-ros-base-bionic
-gpu_required: no
+gpu_required: "no"
 data: synthetic
 demo: README dummy-simulator test plus headless Gazebo physics coordinator (custom gzserver main) in lock-step with the dummy network simulator; ping 192.168.0.1->192.168.0.2 through the coordinator's TUN interfaces
 run_command: docker build --progress=plain -t osrr/alelab-upenn__ros-net-sim:demo . && docker run --rm --name osrr_rosnetsim --cap-add NET_ADMIN --device /dev/net/tun -e ROS_DOMAIN_ID=125 -e ROS_MASTER_PORT=11425 osrr/alelab-upenn__ros-net-sim:demo
 result: partial
-result_detail: dummy: 10/10 pings delivered, avg RTT 1005 ms (2x500 ms hold), 10958 sync steps in 15 s; Gazebo: 26740 sync steps = 267.40 s expected vs Gazebo sim_time 267.39 s, falling-sphere poses consistent, 10/10 pings avg RTT 1005 ms (reviewer: partial because the NS-3 network-simulator front-end used in the paper was not released; only the framework with its dummy network simulator was verified)
+result_detail: "dummy: 10/10 pings delivered, avg RTT 1005 ms (2x500 ms hold), 10958 sync steps in 15 s; Gazebo: 26740 sync steps = 267.40 s expected vs Gazebo sim_time 267.39 s, falling-sphere poses consistent, 10/10 pings avg RTT 1005 ms (reviewer: partial because the NS-3 network-simulator front-end used in the paper was not released; only the framework with its dummy network simulator was verified)"
 fixes: rotated ROS apt key; PyYAML 5.4.1 via pip (yaml.FullLoader missing in bionic 3.12); network_coordinator/scripts on PYTHONPATH; call devel gazebo_custom_server directly (rosrun ambiguity); coordinator stdin kept open via fifo; IGN_IP/GAZEBO_IP/ROS_IP=127.0.0.1 to keep ign-transport multicast off the TUNs; NS-3 side not in repo
 image_size: 1.97 GB
 build_minutes: 3
 work_minutes: 40
-date: 2026-12-05
+date: "2026-12-05"
 ---
 
 ## Summary
